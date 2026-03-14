@@ -1,0 +1,1011 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/competitor-analysis.schema.json",
+  "title": "Competitor Analysis Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "executive_summary",
+    "site_identity",
+    "core_offer",
+    "messaging",
+    "audience",
+    "conversion",
+    "information_architecture",
+    "trust_signals",
+    "seo",
+    "visual_brand",
+    "keyword_map",
+    "type_specific",
+    "final_insights"
+  ],
+  "$defs": {
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "detail",
+        "evidence_type",
+        "confidence"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string"
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "derived",
+            "inferred"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "source_pages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "default": []
+        }
+      }
+    },
+    "keyword_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keyword",
+        "intent",
+        "evidence_type",
+        "confidence"
+      ],
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent": {
+          "type": "string",
+          "enum": [
+            "brand",
+            "category",
+            "problem",
+            "feature",
+            "transactional",
+            "informational",
+            "navigational",
+            "unknown"
+          ]
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "derived",
+            "inferred"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "supporting_signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "cta_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "type",
+        "placement"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "signup",
+            "trial",
+            "demo",
+            "purchase",
+            "contact",
+            "download",
+            "subscribe",
+            "learn_more",
+            "other"
+          ]
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "hero",
+            "header",
+            "mid_page",
+            "footer",
+            "sticky",
+            "product_page",
+            "pricing_page",
+            "unknown"
+          ]
+        },
+        "target_url": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "page_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "page_type"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "page_type": {
+          "type": "string",
+          "enum": [
+            "home",
+            "about",
+            "pricing",
+            "product",
+            "feature",
+            "category",
+            "blog",
+            "resource",
+            "contact",
+            "other"
+          ]
+        }
+      }
+    },
+    "corporate_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company_intro_style",
+        "service_lines",
+        "lead_generation_path"
+      ],
+      "properties": {
+        "company_intro_style": {
+          "type": "string"
+        },
+        "service_lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "lead_generation_path": {
+          "type": "string"
+        },
+        "culture_or_recruiting_emphasis": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "ecommerce_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_categories",
+        "featured_products_or_collections",
+        "discount_strategy",
+        "purchase_flow_summary"
+      ],
+      "properties": {
+        "main_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "featured_products_or_collections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "discount_strategy": {
+          "type": "string"
+        },
+        "price_anchoring_notes": {
+          "type": "string",
+          "default": ""
+        },
+        "purchase_flow_summary": {
+          "type": "string"
+        },
+        "support_signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "saas_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_features",
+        "use_cases",
+        "trial_or_demo_strategy",
+        "pricing_model"
+      ],
+      "properties": {
+        "main_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "use_cases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "trial_or_demo_strategy": {
+          "type": "string"
+        },
+        "pricing_model": {
+          "type": "string"
+        },
+        "integration_signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "roi_claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "content_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_topics",
+        "publishing_model",
+        "audience_capture_strategy"
+      ],
+      "properties": {
+        "main_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "publishing_model": {
+          "type": "string"
+        },
+        "audience_capture_strategy": {
+          "type": "string"
+        },
+        "editorial_tone": {
+          "type": "string",
+          "default": ""
+        },
+        "monetization_hints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "mixed_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_mode",
+        "secondary_modes",
+        "blend_summary"
+      ],
+      "properties": {
+        "primary_mode": {
+          "type": "string"
+        },
+        "secondary_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "blend_summary": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_name",
+        "url",
+        "site_type",
+        "analysis_date",
+        "pages_crawled",
+        "confidence"
+      ],
+      "properties": {
+        "site_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "site_type": {
+          "type": "string",
+          "enum": [
+            "corporate_brand",
+            "ecommerce_store",
+            "saas_platform",
+            "content_media",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "analysis_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pages_crawled": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "default": ""
+        },
+        "region_focus": {
+          "type": "string",
+          "default": ""
+        },
+        "analyzed_pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/page_ref"
+          },
+          "default": []
+        }
+      }
+    },
+    "executive_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "business_model",
+        "primary_conversion_goal",
+        "top_findings"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "business_model": {
+          "type": "string"
+        },
+        "primary_conversion_goal": {
+          "type": "string"
+        },
+        "top_findings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        }
+      }
+    },
+    "site_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_category",
+        "business_model",
+        "main_purpose",
+        "positioning_summary"
+      ],
+      "properties": {
+        "site_category": {
+          "type": "string"
+        },
+        "business_model": {
+          "type": "string"
+        },
+        "main_purpose": {
+          "type": "string"
+        },
+        "positioning_summary": {
+          "type": "string"
+        },
+        "geographic_focus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "identity_signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "core_offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_offer",
+        "secondary_offers",
+        "offer_categories",
+        "pricing_visible",
+        "offer_clarity"
+      ],
+      "properties": {
+        "primary_offer": {
+          "type": "string"
+        },
+        "secondary_offers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "offer_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "pricing_visible": {
+          "type": "boolean"
+        },
+        "offer_clarity": {
+          "type": "string",
+          "enum": [
+            "clear",
+            "moderate",
+            "unclear"
+          ]
+        },
+        "offer_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "messaging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "subheadline",
+        "value_propositions",
+        "differentiators",
+        "tone_summary"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "subheadline": {
+          "type": "string"
+        },
+        "value_propositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "differentiators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "tone_summary": {
+          "type": "string"
+        },
+        "message_gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_segments",
+        "secondary_segments",
+        "pain_points",
+        "job_to_be_done"
+      ],
+      "properties": {
+        "primary_segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "secondary_segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "pain_points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "job_to_be_done": {
+          "type": "string"
+        },
+        "audience_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "conversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_cta",
+        "secondary_ctas",
+        "cta_placement_summary",
+        "lead_capture_present",
+        "conversion_flow"
+      ],
+      "properties": {
+        "primary_cta": {
+          "$ref": "#/$defs/cta_item"
+        },
+        "secondary_ctas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cta_item"
+          },
+          "default": []
+        },
+        "cta_placement_summary": {
+          "type": "string"
+        },
+        "lead_capture_present": {
+          "type": "boolean"
+        },
+        "conversion_flow": {
+          "type": "string"
+        },
+        "friction_points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "information_architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_navigation",
+        "footer_summary",
+        "key_page_types",
+        "homepage_section_order",
+        "internal_linking_style"
+      ],
+      "properties": {
+        "main_navigation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "footer_summary": {
+          "type": "string"
+        },
+        "key_page_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "homepage_section_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "internal_linking_style": {
+          "type": "string"
+        }
+      }
+    },
+    "trust_signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "testimonials_present",
+        "client_logos_present",
+        "metrics_present",
+        "certifications_present",
+        "case_studies_present",
+        "trust_summary"
+      ],
+      "properties": {
+        "testimonials_present": {
+          "type": "boolean"
+        },
+        "client_logos_present": {
+          "type": "boolean"
+        },
+        "metrics_present": {
+          "type": "boolean"
+        },
+        "certifications_present": {
+          "type": "boolean"
+        },
+        "case_studies_present": {
+          "type": "boolean"
+        },
+        "trust_summary": {
+          "type": "string"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title_pattern",
+        "meta_description_usage",
+        "heading_structure",
+        "url_structure",
+        "content_hub_present",
+        "internal_linking_depth",
+        "technical_signals",
+        "seo_opportunities"
+      ],
+      "properties": {
+        "title_pattern": {
+          "type": "string"
+        },
+        "meta_description_usage": {
+          "type": "string"
+        },
+        "heading_structure": {
+          "type": "string"
+        },
+        "url_structure": {
+          "type": "string"
+        },
+        "content_hub_present": {
+          "type": "boolean"
+        },
+        "internal_linking_depth": {
+          "type": "string",
+          "enum": [
+            "shallow",
+            "moderate",
+            "deep",
+            "unknown"
+          ]
+        },
+        "technical_signals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "image_alt_usage",
+            "structured_data_present",
+            "canonical_present",
+            "open_graph_present"
+          ],
+          "properties": {
+            "image_alt_usage": {
+              "type": "string",
+              "enum": [
+                "good",
+                "partial",
+                "poor",
+                "unknown"
+              ]
+            },
+            "structured_data_present": {
+              "type": "boolean"
+            },
+            "canonical_present": {
+              "type": "boolean"
+            },
+            "open_graph_present": {
+              "type": "boolean"
+            },
+            "robots_meta_notes": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        "seo_opportunities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        }
+      }
+    },
+    "visual_brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_tone",
+        "imagery_pattern",
+        "color_summary",
+        "layout_density",
+        "design_intent"
+      ],
+      "properties": {
+        "design_tone": {
+          "type": "string"
+        },
+        "imagery_pattern": {
+          "type": "string"
+        },
+        "color_summary": {
+          "type": "string"
+        },
+        "layout_density": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "balanced",
+            "dense"
+          ]
+        },
+        "design_intent": {
+          "type": "string"
+        },
+        "motion_notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "keyword_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brand_keywords",
+        "non_brand_keywords",
+        "category_keywords",
+        "problem_keywords",
+        "feature_keywords",
+        "intent_summary"
+      ],
+      "properties": {
+        "brand_keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyword_item"
+          },
+          "default": []
+        },
+        "non_brand_keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyword_item"
+          },
+          "default": []
+        },
+        "category_keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyword_item"
+          },
+          "default": []
+        },
+        "problem_keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyword_item"
+          },
+          "default": []
+        },
+        "feature_keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyword_item"
+          },
+          "default": []
+        },
+        "intent_summary": {
+          "type": "string"
+        }
+      }
+    },
+    "type_specific": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_type",
+        "details"
+      ],
+      "properties": {
+        "site_type": {
+          "type": "string",
+          "enum": [
+            "corporate_brand",
+            "ecommerce_store",
+            "saas_platform",
+            "content_media",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "details": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/corporate_details"
+            },
+            {
+              "$ref": "#/$defs/ecommerce_details"
+            },
+            {
+              "$ref": "#/$defs/saas_details"
+            },
+            {
+              "$ref": "#/$defs/content_details"
+            },
+            {
+              "$ref": "#/$defs/mixed_details"
+            }
+          ]
+        }
+      }
+    },
+    "final_insights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strengths",
+        "weak_spots",
+        "differentiation_signal",
+        "open_questions"
+      ],
+      "properties": {
+        "strengths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "weak_spots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          },
+          "default": []
+        },
+        "differentiation_signal": {
+          "type": "string"
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "Keep type_specific.site_type aligned with meta.site_type in application logic."
+    }
+  ]
+}

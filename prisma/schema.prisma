@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AnalysisJobStatus {
+  queued
+  crawling
+  extracting
+  classifying
+  analyzing
+  validating
+  completed
+  failed
+}
+
+enum SiteType {
+  corporate_brand
+  ecommerce_store
+  saas_platform
+  content_media
+  mixed
+  unknown
+}
+
+model AnalysisJob {
+  id              String            @id @default(cuid())
+  targetUrl       String
+  resolvedUrl     String?
+  status          AnalysisJobStatus @default(queued)
+  progressPercent Int               @default(0)
+  currentStage    String            @default("queued")
+  siteType        SiteType?
+  errorCode       String?
+  errorMessage    String?
+  report          Report?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model Report {
+  id              String      @id @default(cuid())
+  analysisJobId   String      @unique
+  analysisJob     AnalysisJob @relation(fields: [analysisJobId], references: [id], onDelete: Cascade)
+  label           String?
+  targetUrl       String
+  resolvedUrl     String?
+  siteName        String?
+  siteType        SiteType?
+  status          String      @default("queued")
+  analysisVersion String      @default("v1")
+  reportPayload   Json?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model CrawlPage {
+  id            String   @id @default(cuid())
+  analysisJobId String
+  pageType      String
+  url           String
+  title         String?
+  statusCode    Int?
+  html          String?
+  visibleText   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ExtractedSignal {
+  id            String   @id @default(cuid())
+  analysisJobId String
+  signalGroup   String
+  payload       Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
