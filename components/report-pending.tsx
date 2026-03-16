@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 type PendingReportProps = {
   jobId: string;
@@ -31,11 +31,11 @@ function mapStatusLabel(status: string) {
     case "extracting":
       return "데이터 정리 중";
     case "classifying":
-      return "사이트 유형 분류 중";
+      return "사이트 분류 중";
     case "analyzing":
       return "분석 중";
     case "validating":
-      return "리포트 검증 중";
+      return "검증 중";
     case "completed":
       return "완료";
     case "failed":
@@ -48,21 +48,21 @@ function mapStatusLabel(status: string) {
 function stageDescription(status: string) {
   switch (status) {
     case "queued":
-      return "분석 요청을 접수했고 워커가 작업을 시작할 준비를 하고 있습니다.";
+      return "분석 요청이 접수되었고 워커가 작업을 시작할 준비를 하고 있습니다.";
     case "crawling":
       return "사이트의 주요 페이지와 본문 콘텐츠를 수집하고 있습니다.";
     case "extracting":
-      return "제목, CTA, 키워드, 본문 신호를 구조화하고 있습니다.";
+      return "제목, CTA, 키워드, 구조 신호를 정리하고 있습니다.";
     case "classifying":
       return "사이트 유형과 분석 프레임을 결정하고 있습니다.";
     case "analyzing":
-      return "핵심 상품·서비스, 타깃, 전환 구조, SEO 신호를 분석하고 있습니다.";
+      return "핵심 상품, 타깃, 전환 구조, SEO 신호를 분석하고 있습니다.";
     case "validating":
-      return "최종 리포트를 검증하고 결과 화면으로 넘길 준비를 하고 있습니다.";
+      return "최종 리포트를 검증하고 화면에 표시할 준비를 하고 있습니다.";
     case "failed":
       return "분석 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
     default:
-      return "리포트 생성을 계속 진행하고 있습니다.";
+      return "리포트 생성이 계속 진행되고 있습니다.";
   }
 }
 
@@ -82,8 +82,10 @@ function progressFallback(status: string) {
       return 92;
     case "completed":
       return 100;
-    default:
+    case "failed":
       return 100;
+    default:
+      return 12;
   }
 }
 
@@ -155,10 +157,11 @@ export function ReportPending({
   const router = useRouter();
   const [status, setStatus] = useState(initialStatus);
   const [progress, setProgress] = useState(progressFallback(initialStatus));
-  const [currentStage, setCurrentStage] = useState<string>("");
+  const [currentStage, setCurrentStage] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const refreshRequested = useRef(false);
+  const transientFailureCount = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -176,10 +179,22 @@ export function ReportPending({
         }
 
         if (!response.ok) {
-          setErrorMessage(payload.error?.message ?? "분석 상태를 불러오지 못했습니다.");
+          transientFailureCount.current += 1;
+
+          if (response.status === 404 || payload.error?.code === "JOB_NOT_FOUND") {
+            setErrorMessage(payload.error?.message ?? "분석 작업 정보를 찾을 수 없습니다.");
+            return;
+          }
+
+          setErrorMessage(
+            transientFailureCount.current >= 3
+              ? payload.error?.message ?? "분석 작업 정보를 불러오지 못했습니다."
+              : "상태 확인이 잠시 지연되고 있습니다. 계속 다시 시도합니다."
+          );
           return;
         }
 
+        transientFailureCount.current = 0;
         setStatus(payload.status);
         setProgress(payload.progress_percent ?? progressFallback(payload.status));
         setCurrentStage(payload.current_stage ?? "");
@@ -189,16 +204,22 @@ export function ReportPending({
           refreshRequested.current = true;
           setIsRefreshing(true);
           router.refresh();
-          return;
         }
       } catch {
-        if (!cancelled) {
-          setErrorMessage("분석 상태를 확인하는 중 일시적인 오류가 발생했습니다.");
+        if (cancelled) {
+          return;
         }
+
+        transientFailureCount.current += 1;
+        setErrorMessage(
+          transientFailureCount.current >= 3
+            ? "분석 작업 정보를 불러오지 못했습니다."
+            : "상태 확인이 잠시 지연되고 있습니다. 계속 다시 시도합니다."
+        );
       }
     }
 
-    poll();
+    void poll();
 
     const intervalId = window.setInterval(() => {
       if (!refreshRequested.current) {
@@ -212,7 +233,7 @@ export function ReportPending({
     };
   }, [jobId, router]);
 
-  const title = siteName || label || "대기 중인 리포트";
+  const title = siteName || label || "생성 중인 리포트";
   const isFailed = status === "failed";
   const safeProgress = Math.min(Math.max(progress, 0), 100);
 
@@ -229,7 +250,7 @@ export function ReportPending({
             <h1 className="mt-4 text-3xl font-semibold md:text-5xl">{title}</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
               {isRefreshing
-                ? "리포트 생성이 완료되어 결과 화면으로 전환하고 있습니다."
+                ? "리포트가 생성되어 결과 화면으로 전환하고 있습니다."
                 : stageDescription(status)}
             </p>
             {currentStage && !isRefreshing ? (

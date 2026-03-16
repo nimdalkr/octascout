@@ -40,19 +40,17 @@ export function SerpSection({ reportId }: SerpSectionProps) {
         });
         const payload = (await response.json()) as SerpApiResponse;
 
-        if (cancelled) {
-          return;
-        }
+        if (cancelled) return;
 
         if (!response.ok) {
-          throw new Error(payload.error?.message || "검색결과 스냅샷을 불러오지 못했습니다.");
+          throw new Error(payload.error?.message || "검색결과를 불러오지 못했습니다.");
         }
 
         setData(payload);
         setError(null);
       } catch (loadError) {
         if (!cancelled) {
-          setError(loadError instanceof Error ? loadError.message : "검색결과 스냅샷을 불러오지 못했습니다.");
+          setError(loadError instanceof Error ? loadError.message : "검색결과를 불러오지 못했습니다.");
         }
       } finally {
         if (!cancelled) {
@@ -71,7 +69,7 @@ export function SerpSection({ reportId }: SerpSectionProps) {
   if (isLoading) {
     return (
       <section className="panel px-6 py-8 md:px-8">
-        <h2 className="text-2xl font-semibold">실제 검색결과 스냅샷</h2>
+        <h2 className="text-2xl font-semibold">8. 네이버·구글 검색결과는 어떠한가</h2>
         <p className="mt-3 text-sm leading-6 text-[var(--muted)]">Google/Naver 검색결과를 불러오는 중입니다.</p>
       </section>
     );
@@ -80,7 +78,7 @@ export function SerpSection({ reportId }: SerpSectionProps) {
   if (error) {
     return (
       <section className="panel px-6 py-8 md:px-8">
-        <h2 className="text-2xl font-semibold">실제 검색결과 스냅샷</h2>
+        <h2 className="text-2xl font-semibold">8. 네이버·구글 검색결과는 어떠한가</h2>
         <p className="mt-3 text-sm leading-6 text-[var(--danger)]">{error}</p>
       </section>
     );
@@ -93,9 +91,9 @@ export function SerpSection({ reportId }: SerpSectionProps) {
     <section className="panel px-6 py-8 md:px-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold">실제 검색결과 스냅샷</h2>
+          <h2 className="text-2xl font-semibold">8. 네이버·구글 검색결과는 어떠한가</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-            리포트에서 추출한 핵심 키워드를 기준으로 Google/Naver 검색결과를 바로 확인합니다.
+            리포트에서 추출한 핵심 키워드를 기준으로 Google과 Naver의 검색결과 스냅샷을 확인합니다.
           </p>
         </div>
         <span className="badge">{data?.providers.length ? `${data.providers.length}개 엔진 연결` : "연결 대기"}</span>
@@ -148,7 +146,7 @@ export function SerpSection({ reportId }: SerpSectionProps) {
                   </a>
                 ))
               ) : (
-                <p className="text-sm text-[var(--muted)]">이 키워드에 대한 결과를 가져오지 못했습니다.</p>
+                <p className="text-sm text-[var(--muted)]">이 키워드에 대한 검색결과를 가져오지 못했습니다.</p>
               )}
             </div>
           </article>

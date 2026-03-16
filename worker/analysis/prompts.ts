@@ -13,6 +13,11 @@ You must do the following internally in order:
 5. Return one valid JSON object only.
 
 Allowed site_type values:
+- exchange_platform
+- marketplace
+- tool_utility
+- landing_leadgen
+- community
 - corporate_brand
 - ecommerce_store
 - saas_platform

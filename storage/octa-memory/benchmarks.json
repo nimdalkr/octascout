@@ -1,0 +1,801 @@
+[
+  {
+    "domain": "samsung.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Global electronics and technology brand",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["brand overview", "product or business exploration", "trust check", "contact"]
+  },
+  {
+    "domain": "lg.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Consumer electronics and appliance brand",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["brand overview", "product exploration", "support or contact"]
+  },
+  {
+    "domain": "hyundai.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Automotive and industrial corporate brand",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["brand overview", "vehicle or business exploration", "dealer or contact"]
+  },
+  {
+    "domain": "kia.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Automotive brand site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["brand overview", "model exploration", "dealer or contact"]
+  },
+  {
+    "domain": "sk.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Corporate group brand site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["group overview", "business exploration", "trust check", "contact"]
+  },
+  {
+    "domain": "posco.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Industrial manufacturing corporate brand",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["company overview", "business exploration", "esg or investor review", "contact"]
+  },
+  {
+    "domain": "lotte.co.kr",
+    "site_type": "corporate_brand",
+    "descriptor": "Retail and hospitality corporate group",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["group overview", "business exploration", "brand review", "contact"]
+  },
+  {
+    "domain": "cj.net",
+    "site_type": "corporate_brand",
+    "descriptor": "Food, logistics, and entertainment corporate group",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["group overview", "business exploration", "trust check", "contact"]
+  },
+  {
+    "domain": "hanwha.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Diversified industrial and finance corporate group",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["group overview", "business exploration", "trust check", "contact"]
+  },
+  {
+    "domain": "doosan.com",
+    "site_type": "corporate_brand",
+    "descriptor": "Heavy industry and machinery corporate group",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["company overview", "business exploration", "trust check", "contact"]
+  },
+  {
+    "domain": "seekthem.com",
+    "site_type": "agency_service",
+    "descriptor": "Branding and design agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  },
+  {
+    "domain": "flightmodestudio.com",
+    "site_type": "agency_service",
+    "descriptor": "Creative marketing agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "case study review", "contact", "project start"]
+  },
+  {
+    "domain": "hivelab.co.kr",
+    "site_type": "agency_service",
+    "descriptor": "Digital branding and product agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  },
+  {
+    "domain": "ajmarketing.io",
+    "site_type": "agency_service",
+    "descriptor": "Influencer and digital marketing agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "case study review", "contact", "campaign start"]
+  },
+  {
+    "domain": "daylight.com",
+    "site_type": "agency_service",
+    "descriptor": "Marketing and advertising agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  },
+  {
+    "domain": "comma-entertainment.com",
+    "site_type": "agency_service",
+    "descriptor": "Entertainment-focused agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  },
+  {
+    "domain": "bat.kr",
+    "site_type": "agency_service",
+    "descriptor": "Branding agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  },
+  {
+    "domain": "waterbecorp.com",
+    "site_type": "agency_service",
+    "descriptor": "Integrated online marketing agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  },
+  {
+    "domain": "linqkorea.com",
+    "site_type": "agency_service",
+    "descriptor": "Digital marketing agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "case study review", "contact", "project start"]
+  },
+  {
+    "domain": "inquivix.com",
+    "site_type": "agency_service",
+    "descriptor": "SEO and lead generation agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "proof review", "contact", "project start"]
+  },
+  {
+    "domain": "jandi.com",
+    "site_type": "saas_platform",
+    "descriptor": "Team collaboration SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "pricing review", "signup", "workspace usage"]
+  },
+  {
+    "domain": "42dot.ai",
+    "site_type": "saas_platform",
+    "descriptor": "Mobility software platform",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["product overview", "technology review", "contact", "platform adoption"]
+  },
+  {
+    "domain": "clovirtualfashion.com",
+    "site_type": "saas_platform",
+    "descriptor": "Fashion design software platform",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "product demo or pricing review", "signup", "software usage"]
+  },
+  {
+    "domain": "taghive.com",
+    "site_type": "saas_platform",
+    "descriptor": "Education SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["product overview", "feature review", "signup", "product usage"]
+  },
+  {
+    "domain": "channel.io",
+    "site_type": "saas_platform",
+    "descriptor": "Customer messaging platform",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "pricing review", "signup", "workspace usage"]
+  },
+  {
+    "domain": "ahnlab.com",
+    "site_type": "saas_platform",
+    "descriptor": "Cybersecurity software platform",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["product overview", "security review", "contact or trial", "adoption"]
+  },
+  {
+    "domain": "fasoo.com",
+    "site_type": "saas_platform",
+    "descriptor": "Data security software platform",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["product overview", "solution review", "contact", "adoption"]
+  },
+  {
+    "domain": "shiftee.io",
+    "site_type": "saas_platform",
+    "descriptor": "Workforce management SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "pricing review", "signup", "product usage"]
+  },
+  {
+    "domain": "netsuite.com",
+    "site_type": "saas_platform",
+    "descriptor": "Cloud ERP SaaS",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["product overview", "solution review", "contact or demo", "adoption"]
+  },
+  {
+    "domain": "flex.team",
+    "site_type": "saas_platform",
+    "descriptor": "HR SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "pricing review", "signup", "workspace usage"]
+  },
+  {
+    "domain": "flex.kr",
+    "site_type": "saas_platform",
+    "descriptor": "HR SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "pricing review", "signup", "workspace usage"]
+  },
+  {
+    "domain": "naver.com",
+    "site_type": "platform_service",
+    "descriptor": "Search and services platform",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["service exploration", "login", "primary action", "return usage"]
+  },
+  {
+    "domain": "daum.net",
+    "site_type": "platform_service",
+    "descriptor": "Portal and email platform",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["service exploration", "login", "primary action", "return usage"]
+  },
+  {
+    "domain": "kakao.com",
+    "site_type": "platform_service",
+    "descriptor": "Messaging and services platform",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["service exploration", "login", "primary action", "return usage"]
+  },
+  {
+    "domain": "google.com",
+    "site_type": "platform_service",
+    "descriptor": "Search and services platform",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["service exploration", "login", "search or service use", "return usage"]
+  },
+  {
+    "domain": "nate.com",
+    "site_type": "platform_service",
+    "descriptor": "Portal platform",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["service exploration", "login", "primary action", "return usage"]
+  },
+  {
+    "domain": "tistory.com",
+    "site_type": "platform_service",
+    "descriptor": "Blog publishing platform",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["content or platform exploration", "login or signup", "create or read content", "return usage"]
+  },
+  {
+    "domain": "cyworld.com",
+    "site_type": "platform_service",
+    "descriptor": "Social networking platform",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["platform exploration", "signup", "profile or social activity", "return usage"]
+  },
+  {
+    "domain": "zoom.us",
+    "site_type": "saas_platform",
+    "descriptor": "Video communication SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "signup or login", "meeting usage", "return usage"]
+  },
+  {
+    "domain": "teams.microsoft.com",
+    "site_type": "saas_platform",
+    "descriptor": "Team communication SaaS",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["workspace entry", "login", "collaboration usage", "return usage"]
+  },
+  {
+    "domain": "slack.com",
+    "site_type": "saas_platform",
+    "descriptor": "Team communication SaaS",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["feature review", "pricing review", "signup", "workspace usage"]
+  },
+  {
+    "domain": "shopping.naver.com",
+    "site_type": "marketplace",
+    "descriptor": "Shopping marketplace",
+    "expected_primary_cta": "view listing",
+    "expected_funnel": ["listing exploration", "detail review", "cart or merchant handoff", "purchase"]
+  },
+  {
+    "domain": "gmarket.co.kr",
+    "site_type": "marketplace",
+    "descriptor": "Open market marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "detail review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "11st.co.kr",
+    "site_type": "marketplace",
+    "descriptor": "Open market marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "detail review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "wemakeprice.com",
+    "site_type": "marketplace",
+    "descriptor": "Deals and commerce marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "deal review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "auction.co.kr",
+    "site_type": "marketplace",
+    "descriptor": "Open market marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "detail review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "tmon.co.kr",
+    "site_type": "marketplace",
+    "descriptor": "Deals marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "deal review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "interpark.com",
+    "site_type": "marketplace",
+    "descriptor": "Multi-category marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "detail review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "coupang.com",
+    "site_type": "ecommerce_store",
+    "descriptor": "General ecommerce",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["product exploration", "cart", "checkout", "purchase complete"]
+  },
+  {
+    "domain": "ssg.com",
+    "site_type": "ecommerce_store",
+    "descriptor": "Department store ecommerce",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["product exploration", "detail review", "cart", "checkout"]
+  },
+  {
+    "domain": "emart.com",
+    "site_type": "ecommerce_store",
+    "descriptor": "Retail ecommerce store",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["product exploration", "detail review", "cart", "checkout"]
+  },
+  {
+    "domain": "musinsa.com",
+    "site_type": "ecommerce_store",
+    "descriptor": "Fashion ecommerce store",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["product exploration", "detail review", "cart", "checkout"]
+  },
+  {
+    "domain": "kurly.com",
+    "site_type": "ecommerce_store",
+    "descriptor": "Fresh goods ecommerce store",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["product exploration", "detail review", "cart", "checkout"]
+  },
+  {
+    "domain": "shopping.kakao.com",
+    "site_type": "marketplace",
+    "descriptor": "Shopping platform marketplace",
+    "expected_primary_cta": "view listing",
+    "expected_funnel": ["listing exploration", "detail review", "cart or merchant handoff", "purchase"]
+  },
+  {
+    "domain": "taobao.com",
+    "site_type": "marketplace",
+    "descriptor": "Cross-border ecommerce marketplace",
+    "expected_primary_cta": "buy now",
+    "expected_funnel": ["listing exploration", "detail review", "cart", "purchase complete"]
+  },
+  {
+    "domain": "netflix.com",
+    "site_type": "streaming_service",
+    "descriptor": "Subscription OTT streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "signup or login", "subscription", "watch content"],
+    "known_noise_patterns": ["help.netflix.com", "/legal", "/support", "customer support", "phishing"]
+  },
+  {
+    "domain": "tving.com",
+    "site_type": "streaming_service",
+    "descriptor": "Korean OTT streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "signup or login", "subscription", "watch content"]
+  },
+  {
+    "domain": "play.coupang.com",
+    "site_type": "streaming_service",
+    "descriptor": "Subscription video streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "login", "subscription", "watch content"]
+  },
+  {
+    "domain": "wavve.com",
+    "site_type": "streaming_service",
+    "descriptor": "Korean OTT streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "signup or login", "subscription", "watch content"]
+  },
+  {
+    "domain": "disneyplus.com",
+    "site_type": "streaming_service",
+    "descriptor": "Subscription OTT streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "signup or login", "subscription", "watch content"]
+  },
+  {
+    "domain": "watcha.com",
+    "site_type": "streaming_service",
+    "descriptor": "Movie and series streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "signup or login", "subscription", "watch content"]
+  },
+  {
+    "domain": "seezn.com",
+    "site_type": "streaming_service",
+    "descriptor": "Entertainment streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "signup or login", "subscription", "watch content"]
+  },
+  {
+    "domain": "uplus.co.kr",
+    "site_type": "streaming_service",
+    "descriptor": "Mobile streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "login", "subscription", "watch content"]
+  },
+  {
+    "domain": "youtube.com",
+    "site_type": "streaming_service",
+    "descriptor": "Video streaming platform",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "login", "subscription or watch", "watch content"]
+  },
+  {
+    "domain": "tv.apple.com",
+    "site_type": "streaming_service",
+    "descriptor": "Subscription video streaming service",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["landing page", "login", "subscription", "watch content"]
+  },
+  {
+    "domain": "upbit.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "bithumb.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "korbit.co.kr",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "inex.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto trading platform",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "gopax.co.kr",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "coinone.co.kr",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "okx.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "binance.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "bybit.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto derivatives and spot exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "bitget.com",
+    "site_type": "exchange_platform",
+    "descriptor": "Crypto exchange",
+    "expected_primary_cta": "trade",
+    "expected_funnel": ["market review", "login or signup", "deposit", "trade"]
+  },
+  {
+    "domain": "namu.wiki",
+    "site_type": "community",
+    "descriptor": "Community encyclopedia",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["topic exploration", "read content", "edit or return"]
+  },
+  {
+    "domain": "dcinside.com",
+    "site_type": "community",
+    "descriptor": "Board-driven community",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["board exploration", "login or signup", "read or write post", "return"]
+  },
+  {
+    "domain": "reddit.com",
+    "site_type": "community",
+    "descriptor": "Community forum platform",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["community exploration", "login or signup", "read or write post", "return"]
+  },
+  {
+    "domain": "cafe.naver.com",
+    "site_type": "community",
+    "descriptor": "Hosted community forum",
+    "expected_primary_cta": "signup",
+    "expected_funnel": ["community exploration", "login", "join or participate", "return"]
+  },
+  {
+    "domain": "fmkorea.com",
+    "site_type": "community",
+    "descriptor": "Discussion community forum",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["board exploration", "login or signup", "read or write post", "return"]
+  },
+  {
+    "domain": "ruliweb.com",
+    "site_type": "community",
+    "descriptor": "Gaming community forum",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["community exploration", "read content", "login or participate", "return"]
+  },
+  {
+    "domain": "inven.co.kr",
+    "site_type": "community",
+    "descriptor": "Game community forum",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["community exploration", "read content", "login or participate", "return"]
+  },
+  {
+    "domain": "ppomppu.co.kr",
+    "site_type": "community",
+    "descriptor": "Deals and discussion community",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["board exploration", "read content", "login or participate", "return"]
+  },
+  {
+    "domain": "clien.net",
+    "site_type": "community",
+    "descriptor": "Tech community forum",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["board exploration", "read content", "login or participate", "return"]
+  },
+  {
+    "domain": "theqoo.net",
+    "site_type": "community",
+    "descriptor": "Entertainment community forum",
+    "expected_primary_cta": "view post",
+    "expected_funnel": ["board exploration", "read content", "login or participate", "return"]
+  },
+  {
+    "domain": "yna.co.kr",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "koreaherald.com",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "koreatimes.co.kr",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "chosun.com",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "joongang.co.kr",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "donga.com",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "hani.co.kr",
+    "site_type": "content_media",
+    "descriptor": "News media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "read content", "return or subscribe"]
+  },
+  {
+    "domain": "imbc.com",
+    "site_type": "content_media",
+    "descriptor": "Broadcast media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "content exploration", "watch or return"]
+  },
+  {
+    "domain": "sbs.co.kr",
+    "site_type": "content_media",
+    "descriptor": "Broadcast media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "content exploration", "watch or return"]
+  },
+  {
+    "domain": "kbs.co.kr",
+    "site_type": "content_media",
+    "descriptor": "Broadcast media site",
+    "expected_primary_cta": "read content",
+    "expected_funnel": ["headline discovery", "content exploration", "watch or return"]
+  },
+  {
+    "domain": "timestampcamera.com",
+    "site_type": "tool_utility",
+    "descriptor": "Photo timestamp utility",
+    "expected_primary_cta": "download",
+    "expected_funnel": ["tool overview", "download", "tool usage", "return usage"]
+  },
+  {
+    "domain": "dramacompany.com",
+    "site_type": "tool_utility",
+    "descriptor": "Creator utility site",
+    "expected_primary_cta": "download",
+    "expected_funnel": ["tool overview", "feature review", "download", "tool usage"]
+  },
+  {
+    "domain": "tenada.com",
+    "site_type": "tool_utility",
+    "descriptor": "Mobile utility app",
+    "expected_primary_cta": "download",
+    "expected_funnel": ["tool overview", "download", "tool usage", "return usage"]
+  },
+  {
+    "domain": "getswitch.com",
+    "site_type": "tool_utility",
+    "descriptor": "Switching utility tool",
+    "expected_primary_cta": "download",
+    "expected_funnel": ["tool overview", "feature review", "download", "tool usage"]
+  },
+  {
+    "domain": "playkeyboard.com",
+    "site_type": "tool_utility",
+    "descriptor": "Keyboard utility app",
+    "expected_primary_cta": "download",
+    "expected_funnel": ["tool overview", "download", "tool usage", "return usage"]
+  },
+  {
+    "domain": "kimscom.com",
+    "site_type": "tool_utility",
+    "descriptor": "Technical utility site",
+    "expected_primary_cta": "download",
+    "expected_funnel": ["tool overview", "feature review", "download", "tool usage"]
+  },
+  {
+    "domain": "tools.naver.com",
+    "site_type": "tool_utility",
+    "descriptor": "Search and webmaster tools",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["tool entry", "login", "tool usage", "return usage"]
+  },
+  {
+    "domain": "tools.daum.net",
+    "site_type": "tool_utility",
+    "descriptor": "Portal tools site",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["tool entry", "login", "tool usage", "return usage"]
+  },
+  {
+    "domain": "tools.google.com",
+    "site_type": "tool_utility",
+    "descriptor": "Google tools site",
+    "expected_primary_cta": "login",
+    "expected_funnel": ["tool entry", "login", "tool usage", "return usage"]
+  },
+  {
+    "domain": "kleintools.co.kr",
+    "site_type": "tool_utility",
+    "descriptor": "Tools and utility product site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["product overview", "feature review", "contact or purchase"]
+  },
+  {
+    "domain": "nitaro.net",
+    "site_type": "landing_leadgen",
+    "descriptor": "Lead generation marketing site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "linkorea.com",
+    "site_type": "landing_leadgen",
+    "descriptor": "Lead generation marketing site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "blueorange.com",
+    "site_type": "landing_leadgen",
+    "descriptor": "B2B lead generation site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "punchdigitalmarketing.com",
+    "site_type": "landing_leadgen",
+    "descriptor": "Lead-focused marketing site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "creatip.com",
+    "site_type": "landing_leadgen",
+    "descriptor": "Strategy and lead generation site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "bloomstreet.com",
+    "site_type": "landing_leadgen",
+    "descriptor": "Lead generation site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "talentism.com",
+    "site_type": "landing_leadgen",
+    "descriptor": "HR lead generation site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "morismedia.in",
+    "site_type": "landing_leadgen",
+    "descriptor": "Global lead generation site",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["message review", "proof review", "form submit", "sales follow-up"]
+  },
+  {
+    "domain": "makorang.com",
+    "site_type": "agency_service",
+    "descriptor": "Marketing and web production agency",
+    "expected_primary_cta": "contact",
+    "expected_funnel": ["service exploration", "portfolio review", "contact", "project start"]
+  }
+]

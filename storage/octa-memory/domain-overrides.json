@@ -1,0 +1,87 @@
+[
+  {
+    "domain_pattern": "netflix.com",
+    "forced_site_type": "streaming_service",
+    "ignore_paths": ["/help", "/support", "/legal", "/terms", "/policy"],
+    "ignore_subdomains": ["help.netflix.com"],
+    "priority_paths": ["/", "/signup", "/join", "/login", "/browse", "/watch", "/kr-en"],
+    "notes": "Prefer subscription and watch flow instead of help center pages"
+  },
+  {
+    "domain_pattern": "saramin.co.kr",
+    "forced_site_type": "platform_service",
+    "ignore_paths": ["/zf_user", "/zf_pass"],
+    "priority_paths": ["/zf_user/jobs", "/zf_user/company-info", "/zf_user/member", "/zf_user/recruit"],
+    "notes": "Prefer job search and employer-service paths over account utility pages"
+  },
+  {
+    "domain_pattern": "jobkorea.co.kr",
+    "forced_site_type": "platform_service",
+    "ignore_paths": ["/service/user", "/error"],
+    "priority_paths": ["/Recruit", "/Company", "/Starter", "/Theme"],
+    "notes": "Prefer job and company flow over utility pages"
+  },
+  {
+    "domain_pattern": "gopax.co.kr",
+    "forced_site_type": "exchange_platform",
+    "ignore_paths": ["/support", "/legal"],
+    "priority_paths": ["/exchange", "/wallet", "/signin", "/signup"],
+    "notes": "Prefer exchange and wallet flow over support pages"
+  },
+  {
+    "domain_pattern": "bithumb.com",
+    "forced_site_type": "exchange_platform",
+    "ignore_paths": ["/customer_support", "/support", "/policy", "/notice"],
+    "priority_paths": ["/react/trade/order/BTC-KRW", "/react/trade/order/ETH-KRW", "/react/account/assets"],
+    "notes": "Prefer market and asset routes over support and notice pages"
+  },
+  {
+    "domain_pattern": "upbit.com",
+    "forced_site_type": "exchange_platform",
+    "ignore_paths": ["/service_center", "/terms", "/policy"],
+    "priority_paths": ["/exchange", "/my_asset", "/service_center/notice"],
+    "notes": "Prefer trading and asset flow"
+  },
+  {
+    "domain_pattern": "makorang.com",
+    "forced_site_type": "agency_service",
+    "ignore_paths": ["/board", "/bbs", "/shop", "/mall"],
+    "priority_paths": ["/", "/sub/company.php", "/sub/business.php", "/sub/portfolio.php", "/sub/contact.php"],
+    "notes": "Prefer service, portfolio, and contact pages over utility pages"
+  },
+  {
+    "domain_pattern": "naver.com",
+    "forced_site_type": "platform_service",
+    "ignore_paths": ["/policy", "/notice"],
+    "priority_paths": ["/", "/more.html", "/mypage"],
+    "notes": "Prefer core portal surfaces"
+  },
+  {
+    "domain_pattern": "tistory.com",
+    "forced_site_type": "platform_service",
+    "ignore_paths": ["/policy", "/support"],
+    "priority_paths": ["/", "/guide", "/manage"],
+    "notes": "Prefer platform and publishing surfaces"
+  },
+  {
+    "domain_pattern": "cafe.naver.com",
+    "forced_site_type": "community",
+    "ignore_paths": ["/CafeJoinPolicy", "/ca-fe"],
+    "priority_paths": ["/", "/ArticleList.nhn", "/MyCafeIntro.nhn"],
+    "notes": "Prefer community list and intro pages"
+  },
+  {
+    "domain_pattern": "coupang.com",
+    "forced_site_type": "ecommerce_store",
+    "ignore_paths": ["/np/cs", "/vp/products/", "/returnPolicy"],
+    "priority_paths": ["/", "/np/categories", "/np/campaigns"],
+    "notes": "Prefer product and category flow over customer support pages"
+  },
+  {
+    "domain_pattern": "play.coupang.com",
+    "forced_site_type": "streaming_service",
+    "ignore_paths": ["/help", "/notice", "/policy"],
+    "priority_paths": ["/", "/login", "/browse"],
+    "notes": "Prefer OTT membership and watch flow"
+  }
+]

@@ -21,13 +21,15 @@
     "ajv": "latest",
     "ajv-formats": "latest",
     "cheerio": "latest",
+    "crawlee": "^3.16.0",
     "next": "latest",
     "openai": "latest",
     "pg": "latest",
     "pg-boss": "latest",
     "playwright": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "site-audit-seo": "^6.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",

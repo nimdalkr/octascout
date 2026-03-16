@@ -1,4 +1,12 @@
 export type SiteType =
+  | "exchange_platform"
+  | "streaming_service"
+  | "platform_service"
+  | "marketplace"
+  | "tool_utility"
+  | "landing_leadgen"
+  | "community"
+  | "agency_service"
   | "corporate_brand"
   | "ecommerce_store"
   | "saas_platform"
@@ -33,6 +41,17 @@ export interface CompetitorAnalysisPayload {
     analysisDate: string;
     pagesCrawled: number;
     confidence: Confidence;
+  };
+  classification?: {
+    siteTypeCandidates: Array<{
+      siteType: SiteType;
+      score: number;
+      confidence: Confidence;
+    }>;
+    pageTypeSummary: Array<{
+      pageType: string;
+      count: number;
+    }>;
   };
   executiveSummary: {
     summary: string;
@@ -97,6 +116,12 @@ export interface CompetitorAnalysisPayload {
     contentHubPresent: boolean;
     internalLinkingDepth: string;
     seoFoundationLevel?: "strong" | "moderate" | "weak";
+    seoEffortLevel?: "low" | "moderate" | "high" | "very_high";
+    seoStrategyModelPrimary?: string;
+    seoStrategyModelSecondary?: string[];
+    targetedIntentTypes?: string[];
+    conversionFromSeoProfile?: string;
+    howTheyDoSeo?: string[];
     seoActionsTaken?: EvidenceItem[];
     seoObservedResults?: EvidenceItem[];
     seoResultSummary?: string;

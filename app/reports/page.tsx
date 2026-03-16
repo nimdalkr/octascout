@@ -25,6 +25,16 @@ function mapStatusLabel(status: string) {
 
 function mapSiteTypeLabel(siteType: string | null) {
   switch (siteType) {
+    case "exchange_platform":
+      return "거래소";
+    case "marketplace":
+      return "마켓플레이스";
+    case "tool_utility":
+      return "툴/유틸리티";
+    case "landing_leadgen":
+      return "랜딩/리드수집";
+    case "community":
+      return "커뮤니티";
     case "corporate_brand":
       return "기업/브랜드";
     case "ecommerce_store":
@@ -58,7 +68,7 @@ export default async function ReportsPage() {
 
       <section className="grid-cards">
         {data.items.map((report) => (
-          <Link key={report.reportId} href={`/reports/${report.reportId}`} className="panel p-6">
+          <Link key={report.reportId} href={`/reports/${report.reportId}`} className="report-link-card panel p-6">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <div className="text-xl font-semibold">

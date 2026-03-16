@@ -8,4 +8,7 @@ dist
 coverage
 playwright-report
 test-results
+.tmp-site-audit
 *.log
+storage/key_value_stores/
+storage/request_queues/

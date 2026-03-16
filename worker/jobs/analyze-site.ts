@@ -1,6 +1,7 @@
 import { getPrisma } from "../../lib/prisma";
 import { crawlSite } from "../analysis/crawl";
 import { buildAnalysisInput } from "../analysis/extract";
+import { getOctaMemoryDomainOverride } from "../analysis/octa-memory";
 import { generateAnalysisPayload } from "../analysis/openai";
 import type { AnalyzeSiteJobPayload } from "../analysis/types";
 
@@ -32,7 +33,22 @@ async function updateJob(jobId: string, data: {
   currentStage?: string;
   errorCode?: string | null;
   errorMessage?: string | null;
-  siteType?: "corporate_brand" | "ecommerce_store" | "saas_platform" | "content_media" | "mixed" | "unknown" | null;
+  siteType?:
+    | "exchange_platform"
+    | "streaming_service"
+    | "platform_service"
+    | "marketplace"
+    | "tool_utility"
+    | "landing_leadgen"
+    | "community"
+    | "agency_service"
+    | "corporate_brand"
+    | "ecommerce_store"
+    | "saas_platform"
+    | "content_media"
+    | "mixed"
+    | "unknown"
+    | null;
 }) {
   const prisma = getPrisma();
   await prisma.analysisJob.update({
@@ -102,7 +118,13 @@ export async function runAnalyzeSiteJob(data: unknown) {
       currentStage: "extracting"
     });
 
-    const analysisInput = buildAnalysisInput(payload.targetUrl, pages);
+    await updateJob(payload.jobId, {
+      status: "extracting",
+      progressPercent: 45,
+      currentStage: "seo_auditing"
+    });
+
+    const analysisInput = await buildAnalysisInput(payload.targetUrl, pages);
 
     await prisma.extractedSignal.create({
       data: {
@@ -119,6 +141,21 @@ export async function runAnalyzeSiteJob(data: unknown) {
     });
 
     const reportPayload = await generateAnalysisPayload(analysisInput);
+    const domainOverride = getOctaMemoryDomainOverride(reportPayload.meta.url);
+
+    if (domainOverride?.forced_site_type) {
+      reportPayload.meta.siteType = domainOverride.forced_site_type;
+      reportPayload.siteIdentity.siteCategory = domainOverride.forced_site_type;
+      reportPayload.typeSpecific.siteType = domainOverride.forced_site_type;
+
+      if (reportPayload.classification?.siteTypeCandidates?.length) {
+        reportPayload.classification.siteTypeCandidates[0] = {
+          siteType: domainOverride.forced_site_type,
+          score: Math.max(reportPayload.classification.siteTypeCandidates[0]?.score || 0, 99),
+          confidence: "high"
+        };
+      }
+    }
 
     await updateJob(payload.jobId, {
       status: "validating",

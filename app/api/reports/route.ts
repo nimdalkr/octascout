@@ -4,6 +4,14 @@ import { listReports } from "@/lib/server/reports";
 import type { SiteType } from "@/lib/types/report";
 
 const allowedSiteTypes = new Set<SiteType>([
+  "exchange_platform",
+  "streaming_service",
+  "platform_service",
+  "marketplace",
+  "tool_utility",
+  "landing_leadgen",
+  "community",
+  "agency_service",
   "corporate_brand",
   "ecommerce_store",
   "saas_platform",

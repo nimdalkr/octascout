@@ -1,0 +1,86 @@
+[
+  {
+    "pattern": "help center",
+    "pattern_type": "keyword",
+    "applies_to": "service_extraction",
+    "reason": "Support text should not define the service",
+    "severity": "high"
+  },
+  {
+    "pattern": "customer support",
+    "pattern_type": "keyword",
+    "applies_to": "site_type",
+    "reason": "Support language can distort site type classification",
+    "severity": "high"
+  },
+  {
+    "pattern": "/legal",
+    "pattern_type": "path_prefix",
+    "applies_to": "crawl",
+    "reason": "Legal pages are not primary business pages",
+    "severity": "high"
+  },
+  {
+    "pattern": "/help",
+    "pattern_type": "path_prefix",
+    "applies_to": "crawl",
+    "reason": "Help pages distort service extraction",
+    "severity": "high"
+  },
+  {
+    "pattern": "/support",
+    "pattern_type": "path_prefix",
+    "applies_to": "crawl",
+    "reason": "Support pages distort funnel and site type",
+    "severity": "high"
+  },
+  {
+    "pattern": "privacy policy",
+    "pattern_type": "keyword",
+    "applies_to": "service_extraction",
+    "reason": "Privacy policy is not a service keyword",
+    "severity": "medium"
+  },
+  {
+    "pattern": "terms of use",
+    "pattern_type": "keyword",
+    "applies_to": "service_extraction",
+    "reason": "Terms text is not a business model signal",
+    "severity": "medium"
+  },
+  {
+    "pattern": "job description",
+    "pattern_type": "keyword",
+    "applies_to": "keyword_extraction",
+    "reason": "Job posting body noise",
+    "severity": "high"
+  },
+  {
+    "pattern": "full time",
+    "pattern_type": "keyword",
+    "applies_to": "keyword_extraction",
+    "reason": "Job attribute noise",
+    "severity": "medium"
+  },
+  {
+    "pattern": "career",
+    "pattern_type": "keyword",
+    "applies_to": "keyword_extraction",
+    "reason": "Job attribute noise in listing-heavy pages",
+    "severity": "medium"
+  },
+  {
+    "pattern": "close",
+    "pattern_type": "keyword",
+    "applies_to": "keyword_extraction",
+    "reason": "UI button text noise",
+    "severity": "medium"
+  },
+  {
+    "pattern": "toggle navigation",
+    "pattern_type": "keyword",
+    "applies_to": "keyword_extraction",
+    "reason": "Navigation UI noise",
+    "severity": "medium"
+  }
+]

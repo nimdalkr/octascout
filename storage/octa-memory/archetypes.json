@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "corporate_brand",
+    "name": "Corporate Brand",
+    "description": "Company profile and brand introduction site",
+    "business_model_summary": "Company or brand introduction",
+    "default_funnel": ["Brand overview", "Business exploration", "Trust check", "Contact"],
+    "core_signals": ["about/company", "company info", "contact info", "brand story"]
+  },
+  {
+    "slug": "agency_service",
+    "name": "Agency Service",
+    "description": "Professional service site for marketing, design, development, or consulting",
+    "business_model_summary": "Service introduction with inquiry conversion",
+    "default_funnel": ["Service exploration", "Portfolio review", "Inquiry", "Project start"],
+    "core_signals": ["portfolio", "case study", "contact", "consulting", "service"]
+  },
+  {
+    "slug": "saas_platform",
+    "name": "SaaS Platform",
+    "description": "Software or web app site with login and product usage flow",
+    "business_model_summary": "Software subscription or platform service",
+    "default_funnel": ["Feature review", "Pricing review", "Signup", "Product usage"],
+    "core_signals": ["pricing", "dashboard", "login", "workspace", "free trial"]
+  },
+  {
+    "slug": "platform_service",
+    "name": "Platform Service",
+    "description": "List, search, detail, login, and action driven platform site",
+    "business_model_summary": "Platform with structured user actions",
+    "default_funnel": ["List exploration", "Login or signup", "Primary action", "Result or management"],
+    "core_signals": ["search", "listing", "detail page", "login", "primary action cta"]
+  },
+  {
+    "slug": "marketplace",
+    "name": "Marketplace",
+    "description": "Transaction or reservation marketplace connecting supply and demand",
+    "business_model_summary": "Brokered marketplace model",
+    "default_funnel": ["Listing exploration", "Detail review", "Login or booking", "Transaction complete"],
+    "core_signals": ["listing", "detail", "seller", "host", "booking"]
+  },
+  {
+    "slug": "ecommerce_store",
+    "name": "Ecommerce Store",
+    "description": "Product sale driven online store",
+    "business_model_summary": "Direct commerce operation",
+    "default_funnel": ["Product exploration", "Cart", "Checkout", "Purchase complete"],
+    "core_signals": ["product", "cart", "checkout", "collection", "buy now"]
+  },
+  {
+    "slug": "streaming_service",
+    "name": "Streaming Service",
+    "description": "Subscription media site focused on watch flow",
+    "business_model_summary": "Subscription-based streaming service",
+    "default_funnel": ["Landing page", "Signup or login", "Subscription", "Watch content"],
+    "core_signals": ["watch", "membership", "plans", "profile", "streaming"]
+  },
+  {
+    "slug": "exchange_platform",
+    "name": "Exchange Platform",
+    "description": "Trading platform with market, wallet, deposit, and execution flow",
+    "business_model_summary": "Fee-based trading platform",
+    "default_funnel": ["Market review", "Login or signup", "Deposit", "Trade"],
+    "core_signals": ["trade", "market", "orderbook", "deposit", "withdraw"]
+  },
+  {
+    "slug": "community",
+    "name": "Community",
+    "description": "Board and member participation centered site",
+    "business_model_summary": "Member or community-centered operation",
+    "default_funnel": ["Join", "Community exploration", "Posting or participation", "Return visit"],
+    "core_signals": ["board", "bbs", "forum", "intro board", "activity review", "member level"]
+  },
+  {
+    "slug": "content_media",
+    "name": "Content Media",
+    "description": "Editorial, blog, article, or news publication site",
+    "business_model_summary": "Content publishing media",
+    "default_funnel": ["Content discovery", "Read content", "Subscribe or return"],
+    "core_signals": ["blog", "news", "article", "editorial", "newsletter"]
+  },
+  {
+    "slug": "tool_utility",
+    "name": "Tool Utility",
+    "description": "Calculator, generator, checker, or utility-like site",
+    "business_model_summary": "Utility or single-purpose tool",
+    "default_funnel": ["Tool entry", "Input", "Result", "Reuse or share"],
+    "core_signals": ["calculator", "generator", "checker", "converter", "tool"]
+  },
+  {
+    "slug": "landing_leadgen",
+    "name": "Landing Leadgen",
+    "description": "Single-purpose landing page for lead capture",
+    "business_model_summary": "Lead generation landing operation",
+    "default_funnel": ["Message review", "Proof review", "Form submit or CTA click"],
+    "core_signals": ["single cta", "lead form", "request demo", "book call"]
+  }
+]
